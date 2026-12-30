@@ -1,0 +1,45 @@
+[project]
+name = "luck-or-skill"
+version = "0.1.0"
+description = "Learn how money works, and how to question any number you are shown. For education only."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "anthropic>=2.22.0",
+    "httpx>=0.27",
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "pydantic>=2.7",
+    "python-dotenv>=1.0",
+    "pyyaml>=6.0",
+    "streamlit>=1.68.0",
+    "torch>=2.16.0",
+    "transformers>=5.27.1",
+    "typer>=0.12",
+    "tzdata>=2024.1",
+    "yfinance>=1.0",
+]
+
+[project.scripts]
+luck-or-skill = "luck_or_skill.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+    "ta-lib>=0.8.4",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/luck_or_skill"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["live: calls real vendors (run with: pytest -m live)"]
+addopts = "-m 'not live'"
+
+[tool.ruff]
+line-length = 100

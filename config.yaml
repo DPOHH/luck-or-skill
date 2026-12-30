@@ -1,0 +1,100 @@
+# Luck or Skill settings. Keys go in .env, never here.
+watchlist: [NVDA, AAPL, TSLA, SPY, D05.SI]
+timezone: Asia/Singapore
+horizon_weeks: [2, 8]
+database: data/luck-or-skill.db
+
+# Vendor order per data type. The first one that works is used.
+providers:
+  history: {us: [yfinance], sgx: [yfinance]}
+  quote: {us: [finnhub, yfinance], sgx: [yfinance]}
+  intraday: {us: [yfinance], sgx: [yfinance]}
+  options: {us: [yfinance], sgx: []}
+  news: {us: [finnhub, yfinance], sgx: [yfinance]} # Yahoo lists only its newest headlines
+  earnings: {us: [yfinance], sgx: [yfinance]}
+  fundamentals: {us: [yfinance], sgx: [yfinance]}
+  paid: # off by default; each one costs money
+    alphavantage: {enabled: false}
+    unusual_whales: {enabled: false}
+
+# How long a fetched result is reused.
+cache_ttl_seconds:
+  quote: 60
+  history: 43200
+  intraday: 900
+  options: 900
+  news: 300
+  earnings: 43200
+  fundamentals: 43200
+
+# If every vendor is down, older results may be shown (marked STALE) up to this age.
+stale_limit_seconds:
+  quote: 86400
+  history: 604800
+  intraday: 0
+  options: 345600
+  news: 172800
+  earnings: 604800
+  fundamentals: 604800
+
+rate_limits:
+  finnhub: {per_second: 10, per_minute: 50}
+  anthropic: {per_minute: 20, per_day: 60} # a spending limit: 3 requests per ticker
+  yfinance: {per_second: 1}
+  alphavantage: {per_day: 25}
+  bls: {per_second: 1, per_day: 20} # its limit without a key is 25 a day
+  bls_site: {per_second: 1}
+  bea: {per_second: 2}
+  fed: {per_second: 1}
+  nyfed: {per_second: 1}
+  treasury: {per_second: 2}
+  singstat: {per_second: 2}
+
+backoff: {base_seconds: 2, max_seconds: 120, max_retries: 4, cooldown_seconds: 120}
+
+# How factors combine. The thresholds themselves are explained in SCORING.md.
+scoring:
+  weights: {technical: 1, volume_pressure: 1, options: 1, news: 1}
+  missing_factor_score: 5
+  buckets: {strong_min: 8.0, weak_max: 3.0}
+  # confidence_only: Risk never changes the score. weighted: it counts as a fifth factor.
+  risk: {mode: confidence_only, weight_if_weighted: 1}
+
+options:
+  max_days_to_expiry: 60
+  iv_history_min_days: 30
+  min_contract_volume: 1000
+  interest_rate: 0.04 # assumption used to work out implied volatility; has little effect
+  index_etfs: [SPY] # these use the index bands in SCORING.md
+  unusual: {min_volume: 500, min_premium_usd: 250000, min_premium_usd_index: 1000000}
+
+news:
+  lookback_days: 7
+  half_life_days: 3
+  min_articles: 3
+  # Other names a headline may use. The company name and ticker are added automatically.
+  aliases:
+    SPY: [S&P 500]
+
+# Bull, bear and risk-manager text from Claude. Needs ANTHROPIC_API_KEY in .env.
+ai:
+  enabled: auto # auto: on only when a key is set. "off": never.
+  max_news_adjustment: 1.0
+  max_headlines: 25
+  reuse_hours: 12 # repeat runs on the same daily bar reuse the last answer and cost nothing
+
+# Assumptions behind the "Future earnings" fair value. SCORING.md explains them.
+valuation:
+  equity_premium: 0.05 # extra yearly return expected from shares over the 10-year yield
+  terminal_growth: 0.03 # long-run growth after 10 years
+  max_growth: 0.25 # analysts' growth is capped here
+
+# Official figures: CPI, PPI, PCE, GDP, jobs and interest rates. Free, with no key.
+economy:
+  refresh_hours: 3 # also refreshed right after each scheduled release
+  calendar_refresh_hours: 24
+  news_refresh_minutes: 10 # the Fed's and BEA's own announcements
+  stale_limit_days: 45 # if an agency is down, older figures are shown (marked STALE) up to this age
+
+report_card:
+  backfill_years: 10 # how far back `luck-or-skill backfill` scores Technical and Volume

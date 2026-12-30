@@ -1,0 +1,28 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Local data
+/data/
+*.db
+*.db-*
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+dist/
+*.egg-info/
+
+# Project-local uv, Python and download cache
+/.tools/
+
+# Personal: the video, its script and any recordings of you
+/video/
+/docs/linkedin-video.md
+
+# Pins this computer to 64-bit Windows Python. Other computers pick their own.
+/.python-version

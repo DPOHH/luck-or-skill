@@ -1,0 +1,77 @@
+[server]
+address = "localhost" # this computer only; nobody else on your network can open it
+port = 8501
+showEmailPrompt = false # Streamlit would otherwise ask for an email on first launch
+
+[browser]
+gatherUsageStats = false
+
+# Every text colour below was checked against its background: at least 4.5 to 1.
+[theme]
+baseRadius = "0.8rem"
+buttonRadius = "full"
+headingFontWeights = [700, 650, 650, 600, 600, 600]
+headingFontSizes = ["2.1rem", "1.6rem", "1.25rem", "1.1rem", "1rem", "0.9rem"]
+metricValueFontSize = "1.6rem"
+metricValueFontWeight = 650
+showWidgetBorder = true
+linkUnderline = false
+paddingTop = "1.2rem"
+
+[theme.light]
+primaryColor = "#0f766e"
+backgroundColor = "#f1f6f8"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#21323b"
+linkColor = "#0f766e"
+borderColor = "#d9e4e8"
+dataframeHeaderBackgroundColor = "#e6f1f1"
+greenColor = "#1f8a56"
+greenTextColor = "#1b6e45"
+greenBackgroundColor = "#ddf3e6"
+orangeColor = "#c96a12"
+orangeTextColor = "#93500b"
+orangeBackgroundColor = "#fcebd2"
+redColor = "#c94a4a"
+redTextColor = "#a23434"
+redBackgroundColor = "#fbe3e1"
+blueColor = "#3b7dc8"
+blueTextColor = "#2b5f9e"
+blueBackgroundColor = "#e1edfa"
+violetColor = "#5b5bd6"
+violetTextColor = "#5a4bb0"
+violetBackgroundColor = "#eae7fb"
+grayColor = "#6b828d"
+grayTextColor = "#4c626c"
+grayBackgroundColor = "#e6edf0"
+
+[theme.dark]
+primaryColor = "#14857b"
+backgroundColor = "#0f1d23"
+secondaryBackgroundColor = "#182a32"
+textColor = "#e4edf0"
+linkColor = "#5cc9bc"
+borderColor = "#2a404a"
+dataframeHeaderBackgroundColor = "#1d343c"
+greenColor = "#4dbb82"
+greenTextColor = "#7fd8a5"
+greenBackgroundColor = "#173f2e"
+orangeColor = "#e0943a"
+orangeTextColor = "#f2bc74"
+orangeBackgroundColor = "#46331a"
+redColor = "#e0716a"
+redTextColor = "#f3a09a"
+redBackgroundColor = "#4a2727"
+blueColor = "#5c9fe0"
+blueTextColor = "#9cc6f2"
+blueBackgroundColor = "#1d3a57"
+violetColor = "#7c7bea"
+violetTextColor = "#bdb3f5"
+violetBackgroundColor = "#352f5c"
+grayColor = "#8fa6b0"
+grayTextColor = "#b4c6cd"
+grayBackgroundColor = "#2a3d46"
+
+[client]
+toolbarMode = "viewer" # hides the Deploy button, which would put the app online
+showErrorDetails = "none" # errors go to the terminal, not the page
